@@ -1,0 +1,5 @@
+Large language models are prone to hallucination, generating confident but factually incorrect outputs.
+This poses serious risks in domains like medicine, law, and journalism where accuracy is critical.
+Mitigation strategies include retrieval-augmented generation (RAG), grounding outputs in verified sources, and uncertainty quantification.
+Models should be trained to express uncertainty rather than fabricate information.
+Human oversight and fact-checking pipelines are essential for high-stakes deployments.

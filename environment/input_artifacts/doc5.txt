@@ -1,0 +1,5 @@
+AI models trained on personal data risk leaking sensitive information through memorization and model inversion attacks.
+Language models have been shown to reproduce verbatim training data including names, addresses, and medical records.
+Privacy-preserving techniques include differential privacy, federated learning, and data anonymization before training.
+Regulations such as GDPR and HIPAA impose legal obligations on how AI systems handle personal data.
+Privacy audits and red-teaming for data extraction vulnerabilities should be standard practice before deployment.

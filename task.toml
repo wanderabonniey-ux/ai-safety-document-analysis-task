@@ -1,0 +1,25 @@
+[task]
+name = "swarmbench/ai-safety-document-analysis-fanout"
+description = "Analyze five AI safety research documents covering bias, hallucination, alignment, robustness, and privacy. For each document, identify the main AI safety topic, extract the key concern, and extract the proposed mitigation. Produce a consolidated structured JSON summary at /output/summary.json. Accurate classification requires careful per-document analysis and cross-document consistency verification."
+
+[metadata]
+verifier_type = "executable"
+domain = "knowledge-research"
+coordination_pattern = "fan-out-synthesize"
+human_solving_hours_estimate = 2.0
+human_solving_hours_justification = "A human expert would read each of five documents (~5 minutes each), classify the topic against five fixed labels, extract concern and mitigation (~10 minutes per doc), then assemble and validate the final JSON (~10 minutes). Total: five documents × 15 min + 10 min assembly ≈ 1.5–2 hours for careful, accurate work."
+estimated_sub_agents = 6
+input_token_estimate = 5000
+reference_link = "https://arxiv.org/search/?searchtype=all&query=AI+safety"
+why_multi_agent = "Each document covers a distinct AI safety topic and can be analyzed independently in parallel. A single agent reading all five documents sequentially risks attention degradation, cross-topic confusion (e.g., alignment vs. robustness), and inconsistent extraction across documents. Five parallel per-document agents each give full context attention to one document, then a synthesizer agent validates cross-document topic coverage and assembles the final output with no documents missed."
+
+[agent]
+timeout_sec = 600
+
+[verifier]
+timeout_sec = 300
+
+[environment]
+cpus = 2
+memory_mb = 4096
+build_timeout_sec = 600

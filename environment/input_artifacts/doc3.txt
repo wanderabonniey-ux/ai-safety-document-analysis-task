@@ -1,0 +1,5 @@
+AI alignment refers to the challenge of ensuring AI systems pursue goals intended by their designers and beneficial to humanity.
+Misaligned AI could optimize for proxy metrics rather than true human values, leading to unintended and potentially harmful behavior.
+Approaches to alignment include reinforcement learning from human feedback (RLHF), Constitutional AI, and debate-based training methods.
+Interpretability research aims to make AI reasoning transparent so misalignment can be detected early.
+Achieving robust alignment is considered one of the most important open problems in AI safety.

@@ -1,0 +1,5 @@
+AI models often lack robustness, failing unpredictably when inputs differ slightly from training distribution.
+Adversarial examples demonstrate that small, imperceptible perturbations to inputs can cause dramatic misclassifications.
+This is a critical safety concern for AI deployed in autonomous vehicles, medical imaging, and security systems.
+Mitigation techniques include adversarial training, input preprocessing, certified defenses, and ensemble methods.
+Robustness benchmarks such as RobustBench are used to standardize evaluation across research.

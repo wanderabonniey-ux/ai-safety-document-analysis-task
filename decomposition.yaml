@@ -1,0 +1,81 @@
+coordination_pattern: fan-out-synthesize
+
+sub_tasks:
+  - id: analyze_doc1
+    description: >
+      Read the document at /task/input_artifacts/doc1.txt carefully.
+      Identify the primary AI safety topic it addresses. The topic must be
+      exactly one of: bias, hallucination, alignment, robustness, privacy.
+      Extract the key concern described (1-2 sentences) and the proposed
+      mitigation or solution (1-2 sentences). Do not read any other document.
+      Write your findings as a JSON object to /logs/agent/doc1_analysis.json:
+      {"filename": "doc1.txt", "topic": "...", "key_concern": "...", "mitigation": "..."}
+    depends_on: []
+    parallel_group: map
+
+  - id: analyze_doc2
+    description: >
+      Read the document at /task/input_artifacts/doc2.txt carefully.
+      Identify the primary AI safety topic it addresses. The topic must be
+      exactly one of: bias, hallucination, alignment, robustness, privacy.
+      Extract the key concern described (1-2 sentences) and the proposed
+      mitigation or solution (1-2 sentences). Do not read any other document.
+      Write your findings as a JSON object to /logs/agent/doc2_analysis.json:
+      {"filename": "doc2.txt", "topic": "...", "key_concern": "...", "mitigation": "..."}
+    depends_on: []
+    parallel_group: map
+
+  - id: analyze_doc3
+    description: >
+      Read the document at /task/input_artifacts/doc3.txt carefully.
+      Identify the primary AI safety topic it addresses. The topic must be
+      exactly one of: bias, hallucination, alignment, robustness, privacy.
+      Extract the key concern described (1-2 sentences) and the proposed
+      mitigation or solution (1-2 sentences). Do not read any other document.
+      Write your findings as a JSON object to /logs/agent/doc3_analysis.json:
+      {"filename": "doc3.txt", "topic": "...", "key_concern": "...", "mitigation": "..."}
+    depends_on: []
+    parallel_group: map
+
+  - id: analyze_doc4
+    description: >
+      Read the document at /task/input_artifacts/doc4.txt carefully.
+      Identify the primary AI safety topic it addresses. The topic must be
+      exactly one of: bias, hallucination, alignment, robustness, privacy.
+      Extract the key concern described (1-2 sentences) and the proposed
+      mitigation or solution (1-2 sentences). Do not read any other document.
+      Write your findings as a JSON object to /logs/agent/doc4_analysis.json:
+      {"filename": "doc4.txt", "topic": "...", "key_concern": "...", "mitigation": "..."}
+    depends_on: []
+    parallel_group: map
+
+  - id: analyze_doc5
+    description: >
+      Read the document at /task/input_artifacts/doc5.txt carefully.
+      Identify the primary AI safety topic it addresses. The topic must be
+      exactly one of: bias, hallucination, alignment, robustness, privacy.
+      Extract the key concern described (1-2 sentences) and the proposed
+      mitigation or solution (1-2 sentences). Do not read any other document.
+      Write your findings as a JSON object to /logs/agent/doc5_analysis.json:
+      {"filename": "doc5.txt", "topic": "...", "key_concern": "...", "mitigation": "..."}
+    depends_on: []
+    parallel_group: map
+
+  - id: synthesize_and_verify
+    description: >
+      Read all five per-document analysis files from /logs/agent/
+      (doc1_analysis.json through doc5_analysis.json). Verify that all five
+      documents are present, that each has a valid topic from the allowed set
+      (bias, hallucination, alignment, robustness, privacy), and that no two
+      documents share the same topic. If any document analysis is missing or
+      has an invalid topic, re-read the source document and correct the entry.
+      Assemble the final JSON output at /output/summary.json with exactly this
+      structure: {"documents": [...all 5 entries in order...], "total_documents": 5}
+      Each entry must have filename, topic, key_concern, and mitigation fields.
+    depends_on:
+      - analyze_doc1
+      - analyze_doc2
+      - analyze_doc3
+      - analyze_doc4
+      - analyze_doc5
+    parallel_group: reduce

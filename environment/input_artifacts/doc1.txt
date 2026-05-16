@@ -1,0 +1,5 @@
+AI systems can exhibit bias when trained on skewed or unrepresentative datasets.
+This leads to unfair outcomes for underrepresented groups in areas like hiring, lending, and healthcare.
+Mitigation includes dataset balancing, re-weighting training samples, and applying fairness constraints during model training.
+Evaluation is done through bias benchmarks such as Fairlearn and AI Fairness 360.
+Regular audits of model outputs across demographic groups are also recommended.
